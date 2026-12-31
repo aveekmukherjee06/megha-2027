@@ -3,271 +3,649 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Megha's Watercolor Dreamscape — New Year 2027">
-  <meta property="og:title" content="Megha's Watercolor Dreamscape 2027">
-  <meta property="og:description" content="A soft, artistic new year experience painted just for you 🎨">
-  <meta property="og:type" content="website">
-  <title>Megha's Watercolor Dreamscape · 2027</title>
+  <meta name="description" content="Megha's Happy New Year 2027 🌸✨">
+  <title>Happy New Year 2027, Megha! 🌸✨</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&family=Patrick+Hand&family=Space+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #FF6B9D;
+      --pink-light: #FFB3D1;
+      --pink-soft: #FFE4EC;
+      --lavender: #B8A9F5;
+      --lavender-light: #E8E4FC;
+      --mint: #A8E6CF;
+      --mint-light: #E4F7EB;
+      --peach: #FFDAB9;
+      --peach-light: #FFF3E8;
+      --yellow: #FFF4A3;
+      --gold: #FFD700;
+      --gold-light: #FFF8DC;
+      --cream: #FFFDFB;
+      --ink: #4A3F5C;
+      --ink-soft: #8B7A9E;
+      --white: #FFFFFF;
+      --shadow: 0 10px 30px rgba(255,107,157,0.15);
+      --shadow-soft: 0 6px 20px rgba(255,107,157,0.1);
+      --glow: 0 0 30px rgba(255,107,157,0.3);
+      --glow-gold: 0 0 30px rgba(255,215,0,0.5);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(180deg, #FFF0F5 0%, #FDF2FF 25%, #F0FDF4 50%, #FFFDF5 75%, #FFF8E7 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    /* Floating celebration background */
+    .celebration-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .float-item { position: absolute; font-size: 24px; opacity: 0.4; animation: floatUp 18s linear infinite; }
+    @keyframes floatUp { 0% { transform: translateY(110vh) rotate(0deg) scale(0.5); opacity: 0; } 10% { opacity: 0.4; } 90% { opacity: 0.4; } 100% { transform: translateY(-10vh) rotate(360deg) scale(1); opacity: 0; } }
+    /* Sparkles */
+    .sparkle { position: fixed; pointer-events: none; z-index: 999; animation: sparkleLife 1s ease-out forwards; }
+    @keyframes sparkleLife { 0% { transform: scale(0) rotate(0deg); opacity: 1; } 100% { transform: scale(1.5) rotate(180deg); opacity: 0; } }
+    /* Fireworks */
+    .firework { position: fixed; pointer-events: none; z-index: 100; animation: fireworkBurst 1s ease-out forwards; }
+    .firework-particle { position: absolute; width: 8px; height: 8px; border-radius: 50%; transform-origin: center; animation: particleFly 1s ease-out forwards; }
+    @keyframes fireworkBurst { 0% { transform: scale(0.5); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes particleFly { 0% { transform: translate(0,0) scale(1); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; } }
+    /* Confetti */
+    .confetti { position: fixed; pointer-events: none; z-index: 999; animation: confettiFall 3s ease-out forwards; }
+    @keyframes confettiFall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 1; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
+    /* Layout */
+    .wrap { max-width: 600px; margin: 0 auto; padding: 2rem 1.25rem 5rem; position: relative; z-index: 10; }
+    header { text-align: center; margin-bottom: 2.5rem; padding-top: 1rem; }
+    .badge { display: inline-flex; align-items: center; gap: 0.5rem; background: linear-gradient(135deg, var(--pink-soft), var(--gold-light)); border: 2px solid var(--pink-light); color: var(--pink); padding: 0.5rem 1.25rem; border-radius: 999px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; margin-bottom: 1.5rem; animation: badgePulse 2s ease-in-out infinite; }
+    @keyframes badgePulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,107,157,0.3); } 50% { box-shadow: 0 0 0 10px rgba(255,107,157,0); } }
+    h1 { font-family: 'Patrick Hand', cursive; font-size: clamp(2.5rem, 7vw, 4rem); color: var(--ink); line-height: 1.2; text-shadow: 0 2px 10px rgba(255,107,157,0.2); }
+    h1 span { color: var(--pink); }
+    h1 .year { color: var(--gold); text-shadow: var(--glow-gold); }
+    .subtitle { margin-top: 0.75rem; font-size: 1.1rem; color: var(--ink-soft); font-weight: 500; }
+    .nye-message { margin-top: 1rem; font-family: 'Patrick Hand'; font-size: 1.4rem; color: var(--pink); animation: nyePop 1s ease-out 0.5s both; }
+    @keyframes nyePop { 0% { transform: scale(0.5) rotate(-10deg); opacity: 0; } 50% { transform: scale(1.1) rotate(3deg); } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+    /* Sections */
+    section { margin: 2.5rem 0; opacity: 0; transform: translateY(20px); animation: popIn 0.6s ease-out forwards; }
+    section:nth-child(1) { animation-delay: 0.1s; }
+    section:nth-child(2) { animation-delay: 0.2s; }
+    section:nth-child(3) { animation-delay: 0.3s; }
+    section:nth-child(4) { animation-delay: 0.4s; }
+    section:nth-child(5) { animation-delay: 0.5s; }
+    section:nth-child(6) { animation-delay: 0.6s; }
+    section:nth-child(7) { animation-delay: 0.7s; }
+    @keyframes popIn { to { opacity: 1; transform: translateY(0); } }
+    .section-title { font-family: 'Patrick Hand'; font-size: 1.8rem; color: var(--pink); text-align: center; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; gap: 0.75rem; }
+    .section-title::before, .section-title::after { content: '✨'; font-size: 1.2rem; animation: spin 3s linear infinite; }
+    .section-title::after { animation-direction: reverse; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    /* Cards */
+    .card { background: var(--white); border: 2px solid var(--pink-soft); border-radius: 24px; padding: 1.5rem; box-shadow: var(--shadow-soft); transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; position: relative; overflow: hidden; }
+    .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--pink), var(--lavender), var(--mint), var(--peach), var(--yellow), var(--gold)); }
+    .card:hover { transform: translateY(-6px) rotate(-1deg); box-shadow: var(--shadow); border-color: var(--pink-light); }
+    .card-title { font-family: 'Patrick Hand'; font-size: 1.3rem; color: var(--pink); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+    /* HERO COUNTDOWN */
+    .countdown-hero { background: linear-gradient(135deg, var(--pink) 0%, #E85A8A 50%, var(--gold) 100%); border-radius: 24px; padding: 2.5rem 1.5rem; text-align: center; color: var(--white); box-shadow: var(--glow), 0 20px 40px rgba(255,107,157,0.3); position: relative; overflow: hidden; margin-bottom: 2rem; }
+    .countdown-hero::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='2' fill='white' opacity='0.1'/%3E%3Ccircle cx='80' cy='40' r='1.5' fill='white' opacity='0.1'/%3E%3Ccircle cx='40' cy='80' r='1' fill='white' opacity='0.1'/%3E%3Ccircle cx='90' cy='80' r='2' fill='white' opacity='0.1'/%3E%3Ccircle cx='10' cy='60' r='1.5' fill='white' opacity='0.1'/%3E%3C/svg%3E"); opacity: 0.5; }
+    .countdown-hero h3 { font-family: 'Patrick Hand'; font-size: 1.8rem; margin-bottom: 1rem; text-shadow: 0 2px 8px rgba(0,0,0,0.2); position: relative; z-index: 1; }
+    .countdown-main { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+    .cd-unit { background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); border: 2px solid rgba(255,255,255,0.3); border-radius: 16px; padding: 1rem 1.5rem; min-width: 80px; }
+    .cd-num { font-family: 'Patrick Hand'; font-size: 3rem; font-weight: 700; line-height: 1; text-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+    .cd-lbl { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.9; margin-top: 0.25rem; }
+    .cd-unit.gold { background: rgba(255,215,0,0.3); border-color: var(--gold); }
+    .cd-unit.gold .cd-num { color: var(--gold-light); text-shadow: var(--glow-gold); }
+    /* Tamagotchi Pet */
+    .pet-area { text-align: center; padding: 2rem 1rem; }
+    .pet { font-size: 120px; display: inline-block; animation: petBounce 2s ease-in-out infinite; cursor: pointer; transition: transform 0.2s; filter: drop-shadow(0 10px 20px rgba(255,107,157,0.2)); }
+    .pet:hover { transform: scale(1.1); }
+    .pet.party { animation: petParty 1s ease-in-out infinite; }
+    .pet.sleep { animation: petSleep 3s ease-in-out infinite; }
+    @keyframes petBounce { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-15px) rotate(3deg); } }
+    @keyframes petParty { 0%,100% { transform: rotate(-5deg) translateY(0); } 25% { transform: rotate(5deg) translateY(-5px); } 50% { transform: rotate(-5deg) translateY(0); } 75% { transform: rotate(5deg) translateY(-5px); } }
+    @keyframes petSleep { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+    .pet-stats { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .stat { background: var(--white); border: 2px solid var(--pink-soft); border-radius: 12px; padding: 0.75rem 1.25rem; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; min-width: 80px; }
+    .stat-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+    .stat-bar { width: 60px; height: 8px; background: var(--pink-soft); border-radius: 999px; overflow: hidden; position: relative; }
+    .stat-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--pink), var(--lavender)); transition: width 0.5s ease; }
+    .stat-val { font-family: 'Patrick Hand'; font-size: 1.2rem; color: var(--pink); font-weight: 700; }
+    .pet-actions { display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .pet-btn { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; padding: 0.75rem 1rem; background: var(--white); border: 2px solid var(--pink-soft); border-radius: 16px; cursor: pointer; transition: all 0.2s; font-family: 'Quicksand'; font-size: 12px; font-weight: 600; color: var(--ink); }
+    .pet-btn:hover { border-color: var(--pink); background: var(--pink-soft); transform: scale(1.05); }
+    .pet-btn:active { transform: scale(0.95); }
+    .pet-btn-icon { font-size: 1.5rem; }
+    .pet-btn.gold { border-color: var(--gold); background: linear-gradient(135deg, var(--gold-light), var(--peach-light)); }
+    .pet-btn.gold:hover { border-color: var(--gold); background: linear-gradient(135deg, var(--gold), var(--peach)); color: var(--white); }
+    /* Wish Balloons */
+    .balloon-area { position: relative; min-height: 200px; }
+    .balloon { position: absolute; bottom: -100px; width: 60px; height: 80px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; cursor: pointer; transition: transform 0.3s; animation: balloonFloat 6s ease-in-out infinite; }
+    .balloon::after { content: ''; position: absolute; bottom: -20px; left: 50%; width: 2px; height: 30px; background: rgba(0,0,0,0.1); transform: translateX(-50%); }
+    .balloon:hover { transform: scale(1.15) translateY(-10px); z-index: 5; }
+    .balloon-pop { animation: balloonPop 0.4s ease-out forwards !important; }
+    @keyframes balloonFloat { 0%,100% { transform: translateX(0) translateY(0) rotate(-2deg); } 25% { transform: translateX(10px) translateY(-20px) rotate(2deg); } 50% { transform: translateX(-5px) translateY(-10px) rotate(-1deg); } 75% { transform: translateX(15px) translateY(-30px) rotate(3deg); } }
+    @keyframes balloonPop { 0% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: 0.8; } 100% { transform: scale(0); opacity: 0; } }
+    .balloon-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Patrick Hand'; font-size: 11px; text-align: center; padding: 0.5rem; color: var(--ink); pointer-events: none; }
+    .add-balloon-btn { display: block; margin: 2rem auto 0; }
+    /* Mood Grid */
+    .mood-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+    .mood-card { aspect-ratio: 1; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; font-family: 'Patrick Hand'; font-size: 1.1rem; font-weight: 600; color: var(--white); text-shadow: 0 2px 8px rgba(0,0,0,0.2); position: relative; overflow: hidden; }
+    .mood-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4), transparent 60%); }
+    .mood-card:hover { transform: scale(1.05) rotate(2deg); box-shadow: var(--shadow); }
+    .mood-card span { font-size: 2.5rem; line-height: 1; }
+    .mood-card small { font-family: 'Quicksand'; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+    /* Compliment Machine */
+    .compliment-box { text-align: center; padding: 2rem 1.5rem; }
+    .compliment-text { font-family: 'Patrick Hand'; font-size: 1.5rem; color: var(--ink); margin-bottom: 1.5rem; min-height: 3rem; line-height: 1.5; transition: opacity 0.3s; }
+    .compliment-btn { position: relative; overflow: hidden; }
+    .compliment-btn::after { content: '✨'; position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); animation: sparkleMove 1s ease-in-out infinite; }
+    @keyframes sparkleMove { 0%,100% { transform: translateY(-50%) translateX(0); } 50% { transform: translateY(-50%) translateX(8px); } }
+    /* Resolution Stars */
+    .stars-area { text-align: center; }
+    .star { display: inline-flex; flex-direction: column; align-items: center; gap: 0.5rem; width: 100px; height: 100px; background: linear-gradient(135deg, var(--gold-light), var(--peach-light)); border: 2px solid var(--gold); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; cursor: pointer; transition: all 0.3s; position: relative; overflow: hidden; }
+    .star::before { content: '⭐'; font-size: 2.5rem; filter: drop-shadow(0 2px 4px rgba(255,215,0,0.5)); }
+    .star:hover { transform: scale(1.1) rotate(5deg); box-shadow: var(--glow-gold); border-color: var(--gold-light); }
+    .star.filled { background: linear-gradient(135deg, var(--gold), #F5C496); border-color: var(--gold-light); }
+    .star.filled::before { content: '✨'; animation: starSpin 1s ease-in-out infinite; }
+    @keyframes starSpin { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(180deg); } }
+    .star-input { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+    .star-label { font-family: 'Patrick Hand'; font-size: 1rem; color: var(--ink); text-align: center; padding: 0 0.5rem; font-weight: 600; }
+    .stars-grid { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin: 1.5rem 0; }
+    /* Memory Jar */
+    .jar-area { position: relative; padding: 1rem; }
+    .jar { position: relative; width: 100%; max-width: 280px; height: 300px; margin: 0 auto; border: 3px solid var(--pink); border-radius: 0 0 40px 40px / 0 0 60px 60px; background: linear-gradient(180deg, transparent 60%, rgba(255,107,157,0.05) 100%); overflow: hidden; }
+    .jar-lid { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 120px; height: 20px; background: var(--lavender); border-radius: 10px 10px 0 0; border: 3px solid var(--pink); border-bottom: none; z-index: 10; }
+    .jar-lid::after { content: ''; position: absolute; top: -8px; left: 50%; transform: translateX(-50%); width: 40px; height: 10px; background: var(--lavender); border-radius: 5px 5px 0 0; border: 3px solid var(--pink); border-bottom: none; }
+    .memory { position: absolute; bottom: 20px; left: 15px; right: 15px; font-family: 'Patrick Hand'; font-size: 13px; color: var(--ink); background: var(--white); padding: 0.5rem 0.75rem; border-radius: 8px; box-shadow: var(--shadow-soft); opacity: 0; transform: translateY(20px); animation: memoryRise 0.5s ease-out forwards; }
+    @keyframes memoryRise { to { opacity: 1; transform: translateY(0); } }
+    .memory-form { display: flex; gap: 0.5rem; margin-top: 1.5rem; justify-content: center; flex-wrap: wrap; }
+    .memory-form input { flex: 1; min-width: 200px; max-width: 300px; padding: 0.875rem 1rem; border: 2px solid var(--pink-soft); border-radius: 999px; background: var(--white); font-family: 'Patrick Hand'; font-size: 1.1rem; color: var(--ink); }
+    .memory-form input:focus { outline: none; border-color: var(--pink); box-shadow: 0 0 0 4px rgba(255,107,157,0.15); }
+    .memory-form button { padding: 0.875rem 1.5rem; }
+    /* Fireworks Button */
+    .fireworks-btn { display: block; margin: 2rem auto 0; padding: 1rem 2rem; font-size: 1.1rem; }
+    /* Footer */
+    footer { text-align: center; padding: 2rem; color: var(--ink-soft); font-size: 13px; font-family: 'Patrick Hand'; }
+    footer a { color: var(--pink); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.875rem 1.5rem; border-radius: 999px; border: none; cursor: pointer; font-family: 'Quicksand'; font-size: 14px; font-weight: 700; transition: transform 0.2s, box-shadow 0.2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+    .btn-pink { background: linear-gradient(135deg, var(--pink), #E85A8A); color: var(--white); box-shadow: var(--shadow); }
+    .btn-lavender { background: linear-gradient(135deg, var(--lavender), #9E8CF0); color: var(--white); box-shadow: 0 8px 24px rgba(184,169,245,0.4); }
+    .btn-mint { background: linear-gradient(135deg, var(--mint), #8DD4B8); color: var(--ink); box-shadow: 0 8px 24px rgba(168,230,207,0.4); }
+    .btn-peach { background: linear-gradient(135deg, var(--peach), #F5C496); color: var(--ink); box-shadow: 0 8px 24px rgba(255,218,185,0.4); }
+    .btn-yellow { background: linear-gradient(135deg, var(--yellow), #F0E080); color: var(--ink); box-shadow: 0 8px 24px rgba(255,244,163,0.4); }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), #E6C200); color: var(--ink); box-shadow: var(--glow-gold); }
+    /* Toast */
+    .toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px); opacity: 0; padding: 1rem 1.5rem; border-radius: 16px; background: var(--ink); color: var(--cream); font-family: 'Patrick Hand'; font-size: 1.1rem; z-index: 1000; transition: all 0.3s ease; pointer-events: none; max-width: 90vw; text-align: center; box-shadow: var(--shadow); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.pink { background: linear-gradient(135deg, var(--pink), #E85A8A); }
+    .toast.lavender { background: linear-gradient(135deg, var(--lavender), #9E8CF0); }
+    .toast.mint { background: linear-gradient(135deg, var(--mint), #8DD4B8); color: var(--ink); }
+    .toast.gold { background: linear-gradient(135deg, var(--gold), #E6C200); color: var(--ink); }
+    /* Responsive */
+    @media (max-width: 500px) {
+      .mood-grid { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+      .mood-card span { font-size: 2rem; }
+      .mood-card small { font-size: 10px; }
+      .pet { font-size: 90px; }
+      .stat { min-width: 70px; padding: 0.5rem 0.75rem; }
+      .memory-form { flex-direction: column; align-items: center; }
+      .memory-form input { width: 100%; max-width: none; }
+      .cd-unit { min-width: 65px; padding: 0.75rem 1rem; }
+      .cd-num { font-size: 2.2rem; }
+      .stars-grid { gap: 0.75rem; }
+      .star { width: 85px; height: 85px; }
+    }
+  </style>
 </head>
 <body>
-  <canvas id="watercolorCanvas"></canvas>
-  <div id="splashLayer" aria-hidden="true"></div>
+  <div class="celebration-bg" id="celebrationBg"></div>
+  <div class="toast" id="toast"></div>
 
-  <nav class="glass-nav" role="navigation" aria-label="Main navigation">
-    <div class="brand">
-      <span class="brand-mark">🎨</span>
-      <span>Megha's Dreamscape</span>
-    </div>
-    <div class="nav-track" aria-hidden="true"><div class="nav-fill" id="navFill"></div></div>
-    <div class="nav-btns">
-      <button class="pill-btn" id="openMenuBtn" aria-label="Open menu" aria-expanded="false">Menu</button>
-    </div>
-  </nav>
+  <main class="wrap">
+    <header>
+      <div class="badge">🎉 Happy New Year 2027, Megha! 🎉</div>
+      <h1>Welcome to <span>Megha</span>'s <span class="year">2027</span> ✨</h1>
+      <p class="subtitle">A sparkling new chapter starts right now 💖</p>
+      <p class="nye-message">🎊 HAPPY NEW YEAR! 🎊</p>
+    </header>
 
-  <div class="menu-shade" id="menuShade" hidden aria-hidden="true"></div>
-  <aside class="side-menu" id="sideMenu" hidden aria-label="Navigation menu">
-    <div class="menu-top">
-      <div>
-        <span class="kicker">Navigation</span>
-        <h3>Explore</h3>
-      </div>
-      <button class="close-x" id="closeMenuBtn" aria-label="Close menu">✕</button>
-    </div>
-    <nav class="menu-links" id="menuLinks"></nav>
-  </aside>
-
-  <main>
-    <section class="sec hero" id="hero" data-title="Welcome">
-      <div class="hero-bg">
-        <div class="float-paper" style="--i:0"><svg viewBox="0 0 120 160" class="paper-svg"><rect width="120" height="160" rx="4" fill="currentColor"/><path d="M20 40h80M20 70h60M20 100h70M20 130h50" stroke="rgba(0,0,0,0.1)" stroke-width="1.5"/></svg></div>
-        <div class="float-paper" style="--i:1"><svg viewBox="0 0 120 160" class="paper-svg"><rect width="120" height="160" rx="4" fill="currentColor"/><path d="M20 40h80M20 70h60M20 100h70M20 130h50" stroke="rgba(0,0,0,0.1)" stroke-width="1.5"/></svg></div>
-        <div class="float-paper" style="--i:2"><svg viewBox="0 0 120 160" class="paper-svg"><rect width="120" height="160" rx="4" fill="currentColor"/><path d="M20 40h80M20 70h60M20 100h70M20 130h50" stroke="rgba(0,0,0,0.1)" stroke-width="1.5"/></svg></div>
-      </div>
-      <div class="container hero-layout">
-        <div class="hero-content reveal">
-          <span class="kicker" style="color: var(--accent-3)">New Year 2027</span>
-          <h1 class="hero-title">A Watercolor Year for <span class="handwritten">Megha</span> 🎨</h1>
-          <p class="hero-lead">Soft edges. Happy accidents. Colors that bleed into each other like perfect memories. This year, paint outside the lines.</p>
-          <div class="cta-row">
-            <button class="btn-main" id="splashBtn">🎨 Make a Splash</button>
-            <button class="btn-glass" id="mixBtn">🌈 Mix Colors</button>
-          </div>
-          <div class="hero-chips">
-            <span>🎨 Watercolor Dreams</span>
-            <span>✨ Happy Accidents</span>
-            <span>🌊 Soft Edges</span>
-            <span>💫 Your Palette</span>
-          </div>
+    <!-- HERO COUNTDOWN -->
+    <section id="hero-countdown" style="margin-top:0;">
+      <div class="countdown-hero">
+        <h3>🎂 Countdown to Midnight</h3>
+        <div class="countdown-main">
+          <div class="cd-unit"><div class="cd-num" id="d">00</div><div class="cd-lbl">Days</div></div>
+          <div class="cd-unit gold"><div class="cd-num" id="h">00</div><div class="cd-lbl">Hours</div></div>
+          <div class="cd-unit"><div class="cd-num" id="m">00</div><div class="cd-lbl">Mins</div></div>
+          <div class="cd-unit gold"><div class="cd-num" id="s">00</div><div class="cd-lbl">Secs</div></div>
         </div>
-        <div class="hero-palette reveal">
-          <div class="palette-card">
-            <div class="palette-swatch" id="mainSwatch" style="--c: var(--accent-1)" aria-label="Primary color"></div>
-            <div class="palette-swatch" id="swatch2" style="--c: var(--accent-2)" aria-label="Secondary color"></div>
-            <div class="palette-swatch" id="swatch3" style="--c: var(--accent-3)" aria-label="Accent color"></div>
-            <div class="palette-swatch" id="swatch4" style="--c: var(--accent-4)" aria-label="Warm color"></div>
-            <div class="palette-swatch" id="swatch5" style="--c: var(--accent-5)" aria-label="Cool color"></div>
-            <p class="palette-label">Your 2027 Palette — tap to paint</p>
-          </div>
-        </div>
-      </div>
-      <div class="scroll-hint reveal" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-        <span>Scroll to explore</span>
       </div>
     </section>
 
-    <section class="sec sec-alt" id="wish" data-title="Paint a Wish">
-      <div class="container narrow">
-        <header class="sec-head">
-          <span class="sec-pill">🎨 Paint Your Wish</span>
-          <h2>What color is your 2027?</h2>
-          <p>Type a wish, pick a hue, watch it bloom on the canvas.</p>
-        </header>
-        <form class="wish-form" id="wishForm">
-          <div class="form-row">
-            <textarea id="wishInput" placeholder="I wish for..." aria-label="Your wish for 2027" required></textarea>
+    <!-- Pet Section -->
+    <section id="pet">
+      <h2 class="section-title">🐰 Party Pet</h2>
+      <div class="card">
+        <div class="pet-area">
+          <div class="pet" id="petChar">🐰</div>
+          <div class="pet-stats">
+            <div class="stat">
+              <span class="stat-label">Happiness</span>
+              <div class="stat-bar"><div class="stat-fill" id="happyBar" style="width:80%"></div></div>
+              <span class="stat-val" id="happyVal">80%</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Energy</span>
+              <div class="stat-bar"><div class="stat-fill" id="energyBar" style="width:90%"></div></div>
+              <span class="stat-val" id="energyVal">90%</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Love</span>
+              <div class="stat-bar"><div class="stat-fill" id="loveBar" style="width:100%"></div></div>
+              <span class="stat-val" id="loveVal">100%</span>
+            </div>
           </div>
-          <div class="color-picker" role="radiogroup" aria-label="Choose wish color">
-            <label class="color-option"><input type="radio" name="wishColor" value="#F7C6C7" checked><span class="dot" style="background:#F7C6C7"></span><span>Blush</span></label>
-            <label class="color-option"><input type="radio" name="wishColor" value="#A8D5E2"><span class="dot" style="background:#A8D5E2"></span><span>Sky</span></label>
-            <label class="color-option"><input type="radio" name="wishColor" value="#C5E1A5"><span class="dot" style="background:#C5E1A5"></span><span>Mint</span></label>
-            <label class="color-option"><input type="radio" name="wishColor" value="#FFE082"><span class="dot" style="background:#FFE082"></span><span>Sunshine</span></label>
-            <label class="color-option"><input type="radio" name="wishColor" value="#E1BEE7"><span class="dot" style="background:#E1BEE7"></span><span>Lavender</span></label>
-            <label class="color-option"><input type="radio" name="wishColor" value="#FFCCBC"><span class="dot" style="background:#FFCCBC"></span><span>Peach</span></label>
+          <div class="pet-actions">
+            <button class="pet-btn" data-action="feed"><span class="pet-btn-icon">🥕</span>Feed</button>
+            <button class="pet-btn" data-action="play"><span class="pet-btn-icon">🎀</span>Play</button>
+            <button class="pet-btn" data-action="pet"><span class="pet-btn-icon">🤲</span>Pet</button>
+            <button class="pet-btn gold" data-action="party"><span class="pet-btn-icon">🎉</span>Party!</button>
+            <button class="pet-btn" data-action="sleep"><span class="pet-btn-icon">🌙</span>Sleep</button>
           </div>
-          <button type="submit" class="btn-main">🌊 Release into Water</button>
+          <p style="margin-top:1rem; font-size:13px; color:var(--ink-soft);">Tap Party for celebration mode! 🎉💕</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wish Balloons -->
+    <section id="balloons">
+      <h2 class="section-title">🎈 2027 Wishes</h2>
+      <div class="card">
+        <div class="balloon-area" id="balloonArea"></div>
+        <button class="btn btn-pink add-balloon-btn" id="addBalloon">+ Add a Wish Balloon</button>
+      </div>
+    </section>
+
+    <!-- Mood Grid -->
+    <section id="moods">
+      <h2 class="section-title">🌈 New Year Mood</h2>
+      <div class="card">
+        <div class="mood-grid" id="moodGrid"></div>
+        <p style="text-align:center; margin-top:1rem; font-size:13px; color:var(--ink-soft);">Tap a mood to claim it for 2027! ✨</p>
+      </div>
+    </section>
+
+    <!-- Compliment Machine -->
+    <section id="compliments">
+      <h2 class="section-title">💌 Compliment Machine</h2>
+      <div class="card">
+        <div class="compliment-box">
+          <p class="compliment-text" id="complimentText">Press the button for a New Year compliment! 💖</p>
+          <button class="btn btn-lavender compliment-btn" id="complimentBtn">Generate Compliment ✨</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resolution Stars -->
+    <section id="resolutions">
+      <h2 class="section-title">⭐ 2027 Resolutions</h2>
+      <div class="card">
+        <div class="stars-area">
+          <p style="color:var(--ink-soft); margin-bottom:1rem; font-size:14px;">Tap a star to add your resolution ✨</p>
+          <div class="stars-grid" id="starsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Memory Jar -->
+    <section id="memories">
+      <h2 class="section-title">🫙 Memory Jar</h2>
+      <div class="card">
+        <div class="jar-area">
+          <div class="jar" id="jar">
+            <div class="jar-lid"></div>
+          </div>
+        </div>
+        <form class="memory-form" id="memoryForm">
+          <input type="text" id="memoryInput" placeholder="Write a 2027 memory..." required maxlength="100">
+          <button type="submit" class="btn btn-mint">Save Memory 💫</button>
         </form>
-        <div class="wish-pond" id="wishPond" aria-live="polite"></div>
       </div>
     </section>
 
-    <section class="sec" id="memories" data-title="Memory Polaroids">
-      <div class="container">
-        <header class="sec-head">
-          <span class="sec-pill">📸 Memory Polaroids</span>
-          <h2>Moments that developed beautifully</h2>
-          <p>Click to flip. Some memories are better in color.</p>
-        </header>
-        <div class="polaroid-grid" id="polaroidGrid"></div>
-        <div class="center" style="margin-top:2rem;">
-          <button class="btn-outline" id="addPolaroidBtn">+ Add a Memory</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec sec-alt" id="mixer" data-title="Color Mixer">
-      <div class="container narrow">
-        <header class="sec-head">
-          <span class="sec-pill">🌈 Color Mixer</span>
-          <h2>Mix your mood</h2>
-          <p>Drag the drops. Discover new shades. There are no wrong combinations.</p>
-        </header>
-        <div class="mixer-area">
-          <div class="mixer-tubes" id="mixerTubes">
-            <div class="tube" data-color="#F7C6C7" data-name="Blush"><div class="liquid" style="--fill:100%;--c:#F7C6C7"></div><span>Blush</span></div>
-            <div class="tube" data-color="#A8D5E2" data-name="Sky"><div class="liquid" style="--fill:100%;--c:#A8D5E2"></div><span>Sky</span></div>
-            <div class="tube" data-color="#C5E1A5" data-name="Mint"><div class="liquid" style="--fill:100%;--c:#C5E1A5"></div><span>Mint</span></div>
-            <div class="tube" data-color="#FFE082" data-name="Sunshine"><div class="liquid" style="--fill:100%;--c:#FFE082"></div><span>Sunshine</span></div>
-          </div>
-          <div class="mixer-result" id="mixerResult">
-            <div class="result-swatch" id="resultSwatch"></div>
-            <p class="result-name" id="resultName">Mix two colors →</p>
-            <p class="result-hex" id="resultHex"></p>
-            <button class="btn-glass btn-sm" id="saveMixBtn" hidden>Save this shade</button>
-          </div>
-        </div>
-        <div class="saved-mixes" id="savedMixes"></div>
-      </div>
-    </section>
-
-    <section class="sec" id="letters" data-title="Sealed Notes">
-      <div class="container narrow">
-        <header class="sec-head">
-          <span class="sec-pill">✉️ Sealed Notes</span>
-          <h2>Letters to your future self</h2>
-          <p>Write now. Open later. The paper remembers what the heart forgets.</p>
-        </header>
-        <div class="envelope-row" id="envelopeRow">
-          <article class="envelope" data-key="january">
-            <div class="envelope-front">
-              <span class="envelope-seal">🫧</span>
-              <strong>January</strong>
-              <small>Open Jan 1st</small>
-            </div>
-            <div class="envelope-back">
-              <p id="noteJan"></p>
-              <button class="btn-sm btn-outline" data-target="january">Write / Rewrite</button>
-            </div>
-          </article>
-          <article class="envelope" data-key="march">
-            <div class="envelope-front">
-              <span class="envelope-seal">🌱</span>
-              <strong>March</strong>
-              <small>Open Mar 1st</small>
-            </div>
-            <div class="envelope-back">
-              <p id="noteMar"></p>
-              <button class="btn-sm btn-outline" data-target="march">Write / Rewrite</button>
-            </div>
-          </article>
-          <article class="envelope" data-key="june">
-            <div class="envelope-front">
-              <span class="envelope-seal">☀️</span>
-              <strong>June</strong>
-              <small>Open Jun 1st</small>
-            </div>
-            <div class="envelope-back">
-              <p id="noteJun"></p>
-              <button class="btn-sm btn-outline" data-target="june">Write / Rewrite</button>
-            </div>
-          </article>
-          <article class="envelope" data-key="september">
-            <div class="envelope-front">
-              <span class="envelope-seal">🍂</span>
-              <strong>September</strong>
-              <small>Open Sep 1st</small>
-            </div>
-            <div class="envelope-back">
-              <p id="noteSep"></p>
-              <button class="btn-sm btn-outline" data-target="september">Write / Rewrite</button>
-            </div>
-          </article>
-          <article class="envelope" data-key="december">
-            <div class="envelope-front">
-              <span class="envelope-seal">✨</span>
-              <strong>December</strong>
-              <small>Open Dec 31st</small>
-            </div>
-            <div class="envelope-back">
-              <p id="noteDec"></p>
-              <button class="btn-sm btn-outline" data-target="december">Write / Rewrite</button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec sec-alt" id="doodle" data-title="Doodle Garden">
-      <div class="container">
-        <header class="sec-head">
-          <span class="sec-pill">✏️ Doodle Garden</span>
-          <h2>Plant a doodle, watch it grow</h2>
-          <p>Click anywhere to plant. Each click = a new bloom. No artistic skills required.</p>
-        </header>
-        <canvas id="doodleCanvas" class="doodle-canvas"></canvas>
-        <div class="doodle-controls">
-          <button class="btn-glass btn-sm" id="clearDoodle">Clear Garden</button>
-          <span class="doodle-count">Blooms: <span id="bloomCount">0</span></span>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="playlist" data-title="Mood Playlist">
-      <div class="container narrow">
-        <header class="sec-head">
-          <span class="sec-pill">🎵 Mood Playlist</span>
-          <h2>Songs that feel like watercolor</h2>
-          <p>Click a track. Let the colors dance.</p>
-        </header>
-        <div class="track-list" id="trackList"></div>
-      </div>
-    </section>
-
-    <section class="sec sec-alt finale" id="finale" data-title="Finale">
-      <div class="container narrow">
-        <div class="finale-content reveal">
-          <h2 class="finale-title">Happy New Year, <span class="handwritten">Megha</span> 🎨</h2>
-          <p class="finale-copy">May 2027 be a masterpiece of happy accidents, soft edges, and colors that surprise you. Paint boldly. Bleed beautifully. Dry brilliantly.</p>
-          <div class="finale-palette">
-            <div class="finale-swatch" style="background:var(--accent-1)"></div>
-            <div class="finale-swatch" style="background:var(--accent-2)"></div>
-            <div class="finale-swatch" style="background:var(--accent-3)"></div>
-            <div class="finale-swatch" style="background:var(--accent-4)"></div>
-            <div class="finale-swatch" style="background:var(--accent-5)"></div>
-          </div>
-          <p class="foot-mark">Made with watercolors & code · 2027</p>
-        </div>
-      </div>
+    <!-- Fireworks Button -->
+    <section id="fireworks" style="text-align:center;">
+      <button class="btn btn-gold fireworks-btn" id="fireworksBtn">🎆 LAUNCH FIREWORKS 🎆</button>
+      <p style="margin-top:1rem; font-size:13px; color:var(--ink-soft);">Click anytime for a celebration burst! ✨</p>
     </section>
   </main>
 
-  <footer class="site-foot">
-    <p>🎨 Megha's Watercolor Dreamscape · New Year 2027</p>
+  <footer>
+    Made with 💖 for Megha · Happy New Year 2027! 🎉 · <a href="#">#nye2027</a>
   </footer>
 
-  <div class="modal-bg" id="modalBg" hidden aria-modal="true" role="dialog">
-    <div class="modal-box">
-      <button class="modal-x close-x" id="modalX" aria-label="Close">✕</button>
-      <div id="modalContent"></div>
-    </div>
-  </div>
+  <script>
+    // ===== CELEBRATION BACKGROUND =====
+    const celebrationBg = document.getElementById('celebrationBg');
+    const celebrationEmojis = ['🎉','🎊','🎈','🎁','🥂','🍾','✨','🌟','💖','🎀','🌸','🍭','⭐','🎇'];
+    function spawnCelebration() {
+      const h = document.createElement('div');
+      h.className = 'float-item';
+      h.textContent = celebrationEmojis[Math.floor(Math.random() * celebrationEmojis.length)];
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.fontSize = (20 + Math.random() * 28) + 'px';
+      h.style.animationDuration = (15 + Math.random() * 12) + 's';
+      h.style.animationDelay = Math.random() * 5 + 's';
+      celebrationBg.appendChild(h);
+      setTimeout(() => h.remove(), 30000);
+    }
+    setInterval(spawnCelebration, 600);
+    for(let i=0;i<15;i++) setTimeout(spawnCelebration, i*150);
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    // ===== SPARKLES ON CLICK =====
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('button') || e.target.closest('.pet') || e.target.closest('.balloon') || e.target.closest('.mood-card') || e.target.closest('.star')) {
+        for(let i=0;i<8;i++) {
+          const s = document.createElement('div');
+          s.className = 'sparkle';
+          s.textContent = ['✨','💖','⭐','🌟','💫','🎇','🎉','🎊'][Math.floor(Math.random()*8)];
+          s.style.left = (e.clientX - 10 + Math.random()*20) + 'px';
+          s.style.top = (e.clientY - 10 + Math.random()*20) + 'px';
+          s.style.fontSize = (16 + Math.random()*12) + 'px';
+          document.body.appendChild(s);
+          setTimeout(() => s.remove(), 1000);
+        }
+      }
+    });
 
-  <script src="script.js"></script>
+    // ===== TOAST =====
+    const toast = document.getElementById('toast');
+    function showToast(msg, type='pink') {
+      toast.textContent = msg;
+      toast.className = 'toast show ' + type;
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    // ===== COUNTDOWN =====
+    const target = new Date('2027-01-01T00:00:00').getTime();
+    const dEl=document.getElementById('d'), hEl=document.getElementById('h'), mEl=document.getElementById('m'), sEl=document.getElementById('s');
+    function tick() {
+      const diff = target - Date.now();
+      if (diff <= 0) {
+        dEl.textContent=hEl.textContent=mEl.textContent=sEl.textContent='00';
+        document.querySelector('.countdown-hero h3').textContent = '🎉 HAPPY NEW YEAR 2027! 🎉';
+        launchFireworks();
+        return;
+      }
+      dEl.textContent = String(Math.floor(diff/86400000)).padStart(2,'0');
+      hEl.textContent = String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
+      mEl.textContent = String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+      sEl.textContent = String(Math.floor((diff%60000)/1000)).padStart(2,'0');
+    }
+    tick(); setInterval(tick, 1000);
+
+    // ===== FIREWORKS =====
+    function launchFireworks(x, y) {
+      const cx = x ?? window.innerWidth / 2;
+      const cy = y ?? window.innerHeight / 2;
+      const colors = ['#FF6B9D','#B8A9F5','#A8E6CF','#FFDAB9','#FFF4A3','#FFD700','#FFB3D1','#E8E4FC'];
+      const fw = document.createElement('div');
+      fw.className = 'firework';
+      fw.style.left = cx + 'px';
+      fw.style.top = cy + 'px';
+      for(let i=0;i<24;i++) {
+        const angle = (i / 24) * Math.PI * 2;
+        const dist = 100 + Math.random() * 80;
+        const tx = Math.cos(angle) * dist;
+        const ty = Math.sin(angle) * dist;
+        const p = document.createElement('div');
+        p.className = 'firework-particle';
+        p.style.background = colors[Math.floor(Math.random() * colors.length)];
+        p.style.setProperty('--tx', tx + 'px');
+        p.style.setProperty('--ty', ty + 'px');
+        p.style.animationDelay = (Math.random() * 0.1) + 's';
+        fw.appendChild(p);
+      }
+      document.body.appendChild(fw);
+      setTimeout(() => fw.remove(), 1200);
+    }
+    function launchFireworkShow() {
+      for(let i=0;i<5;i++) {
+        setTimeout(() => {
+          launchFireworks(
+            window.innerWidth * (0.2 + Math.random() * 0.6),
+            window.innerHeight * (0.2 + Math.random() * 0.4)
+          );
+        }, i * 300);
+      }
+      for(let i=0;i<50;i++) {
+        setTimeout(() => {
+          const c = document.createElement('div');
+          c.className = 'confetti';
+          c.style.left = Math.random() * 100 + 'vw';
+          c.style.background = ['#FF6B9D','#B8A9F5','#A8E6CF','#FFDAB9','#FFF4A3','#FFD700'][Math.floor(Math.random()*6)];
+          c.style.width = (6 + Math.random() * 6) + 'px';
+          c.style.height = c.style.width;
+          c.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+          c.style.animationDuration = (2 + Math.random() * 2) + 's';
+          document.body.appendChild(c);
+          setTimeout(() => c.remove(), 4000);
+        }, i * 50);
+      }
+    }
+    document.getElementById('fireworksBtn').addEventListener('click', () => {
+      launchFireworkShow();
+      showToast('🎆 Fireworks launched! Happy New Year!', 'gold');
+    });
+
+    // ===== PET =====
+    const pet = document.getElementById('petChar');
+    const pets = ['🐰','🐱','🐶','🐹','🐻','🐼','🦊','🐨'];
+    let petIndex = 0;
+    let stats = JSON.parse(localStorage.getItem('megha_pet_2027') || '{"happy":80,"energy":90,"love":100}');
+    const happyBar=document.getElementById('happyBar'), happyVal=document.getElementById('happyVal');
+    const energyBar=document.getElementById('energyBar'), energyVal=document.getElementById('energyVal');
+    const loveBar=document.getElementById('loveBar'), loveVal=document.getElementById('loveVal');
+    function renderStats() {
+      happyBar.style.width = stats.happy + '%'; happyVal.textContent = stats.happy + '%';
+      energyBar.style.width = stats.energy + '%'; energyVal.textContent = stats.energy + '%';
+      loveBar.style.width = stats.love + '%'; loveVal.textContent = stats.love + '%';
+      pet.classList.toggle('sleep', stats.energy < 20);
+      pet.classList.toggle('party', false);
+    }
+    renderStats();
+    function changeStat(key, delta) { stats[key] = Math.max(0, Math.min(100, stats[key] + delta)); renderStats(); saveStats(); }
+    function saveStats() { localStorage.setItem('megha_pet_2027', JSON.stringify(stats)); }
+    document.querySelectorAll('.pet-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const action = btn.dataset.action;
+        if (action === 'feed') { changeStat('energy', 15); changeStat('happy', 5); showToast('Yummy! 🥕✨', 'mint'); pet.textContent = '😋'; }
+        else if (action === 'play') { changeStat('happy', 15); changeStat('energy', -10); showToast('Wheee! 🎀✨', 'pink'); pet.textContent = '😸'; }
+        else if (action === 'pet') { changeStat('love', 10); changeStat('happy', 5); showToast('So soft! 🤲💕', 'lavender'); pet.textContent = '🥰'; }
+        else if (action === 'party') {
+          pet.classList.add('party');
+          showToast('🎉 PARTY MODE! 🎉', 'gold');
+          launchFireworks(pet.getBoundingClientRect().left + 60, pet.getBoundingClientRect().top + 60);
+          pet.textContent = '🥳';
+        }
+        else if (action === 'sleep') { stats.energy = 100; saveStats(); renderStats(); showToast('Goodnight! 🌙✨', 'lavender'); pet.classList.add('sleep'); pet.textContent = '😴'; }
+        setTimeout(() => { pet.textContent = pets[petIndex]; pet.classList.remove('sleep'); pet.classList.remove('party'); }, 2000);
+      });
+    });
+    pet.addEventListener('click', () => { petIndex = (petIndex + 1) % pets.length; pet.textContent = pets[petIndex]; showToast('New friend! ' + pets[petIndex], 'peach'); });
+
+    // ===== BALLOONS =====
+    const balloonArea = document.getElementById('balloonArea');
+    let balloons = JSON.parse(localStorage.getItem('megha_balloons_2027') || '[]');
+    const balloonColors = ['#FF6B9D','#B8A9F5','#A8E6CF','#FFDAB9','#FFF4A3','#FFB3D1','#E8E4FC','#E4F7EB','#FFD700'];
+    function renderBalloons() {
+      balloonArea.innerHTML = '';
+      balloons.forEach((b, i) => {
+        const el = document.createElement('div');
+        el.className = 'balloon';
+        el.style.background = b.color;
+        el.style.left = b.left + '%';
+        el.style.animationDelay = (i * 0.5) + 's';
+        el.innerHTML = '<div class="balloon-text">' + b.text + '</div>';
+        el.addEventListener('click', () => popBalloon(i, el));
+        balloonArea.appendChild(el);
+      });
+    }
+    function popBalloon(i, el) {
+      el.classList.add('balloon-pop');
+      showToast('Wish released for 2027! 🎈✨', 'yellow');
+      setTimeout(() => { balloons.splice(i, 1); localStorage.setItem('megha_balloons_2027', JSON.stringify(balloons)); renderBalloons(); }, 400);
+    }
+    document.getElementById('addBalloon').addEventListener('click', () => {
+      const text = prompt('What\'s your 2027 wish? 🎈') || 'A secret wish ✨';
+      const color = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+      balloons.unshift({ text, color, left: 15 + Math.random() * 70 });
+      if (balloons.length > 12) balloons.pop();
+      localStorage.setItem('megha_balloons_2027', JSON.stringify(balloons));
+      renderBalloons();
+      showToast('Balloon added! 🎈💖', 'pink');
+    });
+    renderBalloons();
+
+    // ===== MOODS =====
+    const moods = [
+      { emoji: '🎉', label: 'Excited', color: 'linear-gradient(135deg, #FFD700, #FF6B9D)' },
+      { emoji: '🥰', label: 'Loved', color: 'linear-gradient(135deg, #FFB3D1, #FF6B9D)' },
+      { emoji: '✨', label: 'Magical', color: 'linear-gradient(135deg, #E8E4FC, #B8A9F5)' },
+      { emoji: '🌸', label: 'Blooming', color: 'linear-gradient(135deg, #FFE4EC, #FFB3D1)' },
+      { emoji: '💫', label: 'Dreamy', color: 'linear-gradient(135deg, #E4F7EB, #A8E6CF)' },
+      { emoji: '🎀', label: 'Cute', color: 'linear-gradient(135deg, #FFF3E8, #FFDAB9)' },
+      { emoji: '🌈', label: 'Rainbow', color: 'linear-gradient(135deg, #FFB3D1, #B8A9F5, #A8E6CF)' },
+      { emoji: '☁️', label: 'Cozy', color: 'linear-gradient(135deg, #F0F0F0, #E8E4FC)' },
+      { emoji: '🍭', label: 'Sweet', color: 'linear-gradient(135deg, #FFE4EC, #FFF4A3)' }
+    ];
+    const moodGrid = document.getElementById('moodGrid');
+    let selectedMood = localStorage.getItem('megha_mood_2027');
+    moods.forEach((m, i) => {
+      const el = document.createElement('div');
+      el.className = 'mood-card';
+      el.style.background = m.color;
+      el.innerHTML = '<span>' + m.emoji + '</span><small>' + m.label + '</small>';
+      if (m.label === selectedMood) el.style.outline = '3px solid var(--pink)';
+      el.addEventListener('click', () => {
+        selectedMood = m.label;
+        localStorage.setItem('megha_mood_2027', m.label);
+        document.querySelectorAll('.mood-card').forEach(c => c.style.outline = 'none');
+        el.style.outline = '3px solid var(--pink)';
+        showToast('2027 Mood: ' + m.emoji + ' ' + m.label + '! ✨', 'pink');
+      });
+      moodGrid.appendChild(el);
+    });
+
+    // ===== COMPLIMENTS (NEW YEAR THEMED) =====
+    const compliments = [
+      "You're the sparkle in 2027's sky ✨",
+      "2027 is lucky to have you in it 💖",
+      "Your smile will light up the whole year 🎉",
+      "New year, same amazing you — only better 🌟",
+      "You're the main character of 2027 📖",
+      "The world gets brighter because you're in it 🌸",
+      "You have a heart made of confetti and courage 💕",
+      "Every day of 2027 is better because you exist 🎀",
+      "You're a limited edition — 2027 edition ✨",
+      "Your kindness will ripple through the whole year 💫",
+      "You make ordinary moments feel like fireworks 🌷",
+      "The universe saved its best sparkle for you 💖",
+      "You're the human equivalent of a celebration 🤗",
+      "Your laugh is the soundtrack of 2027 🎵",
+      "You turn 'new year resolutions' into 'life revolutions' 🌈",
+      "You're proof that good things come in cute packages 🎁",
+      "Your energy is pure champagne bubbles ☀️",
+      "2027's favorite person: YOU 💖"
+    ];
+    const complimentText = document.getElementById('complimentText');
+    document.getElementById('complimentBtn').addEventListener('click', () => {
+      const c = compliments[Math.floor(Math.random() * compliments.length)];
+      complimentText.style.opacity = 0;
+      setTimeout(() => { complimentText.textContent = c; complimentText.style.opacity = 1; }, 150);
+      showToast('New Year compliment delivered! 💌✨', 'lavender');
+    });
+
+    // ===== RESOLUTION STARS =====
+    const starsGrid = document.getElementById('starsGrid');
+    let resolutions = JSON.parse(localStorage.getItem('megha_resolutions_2027') || '{}');
+    for(let i=0;i<6;i++) {
+      const star = document.createElement('div');
+      star.className = 'star' + (resolutions[i] ? ' filled' : '');
+      star.dataset.index = i;
+      star.innerHTML = '<span class="star-label">' + (resolutions[i] ? resolutions[i] : 'Tap to add') + '</span>';
+      star.addEventListener('click', () => {
+        const idx = star.dataset.index;
+        const current = resolutions[idx] || '';
+        const text = prompt('Your 2027 resolution:', current);
+        if (text !== null) {
+          if (text.trim()) {
+            resolutions[idx] = text.trim();
+            star.classList.add('filled');
+          } else {
+            delete resolutions[idx];
+            star.classList.remove('filled');
+          }
+          localStorage.setItem('megha_resolutions_2027', JSON.stringify(resolutions));
+          star.querySelector('.star-label').textContent = resolutions[idx] || 'Tap to add';
+          showToast('Resolution saved! ⭐✨', 'gold');
+        }
+      });
+      starsGrid.appendChild(star);
+    }
+
+    // ===== MEMORY JAR =====
+    const jar = document.getElementById('jar');
+    let memories = JSON.parse(localStorage.getItem('megha_memories_2027') || '[]');
+    function renderMemories() {
+      document.querySelectorAll('.memory').forEach(m => m.remove());
+      memories.forEach((m, i) => {
+        const el = document.createElement('div');
+        el.className = 'memory';
+        el.style.bottom = (20 + i * 42) + 'px';
+        el.style.animationDelay = (i * 0.1) + 's';
+        el.textContent = m;
+        jar.appendChild(el);
+      });
+    }
+    renderMemories();
+    document.getElementById('memoryForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('memoryInput');
+      const text = input.value.trim();
+      if (!text) return;
+      memories.unshift(text);
+      if (memories.length > 15) memories.pop();
+      localStorage.setItem('megha_memories_2027', JSON.stringify(memories));
+      input.value = '';
+      renderMemories();
+      showToast('2027 memory saved! 🫙💖', 'mint');
+    });
+
+    // Auto fireworks at midnight
+    const checkMidnight = setInterval(() => {
+      const diff = target - Date.now();
+      if (diff <= 0) {
+        clearInterval(checkMidnight);
+        launchFireworkShow();
+        showToast('🎉 HAPPY NEW YEAR 2027! 🎉', 'gold');
+      }
+    }, 1000);
+
+    // Decay stats slowly
+    setInterval(() => {
+      let changed = false;
+      if (stats.happy > 0) { stats.happy = Math.max(0, stats.happy - 0.5); changed = true; }
+      if (stats.energy > 0) { stats.energy = Math.max(0, stats.energy - 0.3); changed = true; }
+      if (changed) { saveStats(); renderStats(); }
+    }, 30000);
+
+  </script>
 </body>
 </html>
