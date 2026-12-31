@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Megha's Watercolor Dreamscape — New Year 2027">
+  <meta property="og:title" content="Megha's Watercolor Dreamscape 2027">
+  <meta property="og:description" content="A soft, artistic new year experience painted just for you 🎨">
+  <meta property="og:type" content="website">
+  <title>Megha's Watercolor Dreamscape · 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&family=Patrick+Hand&family=Space+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="watercolorCanvas"></canvas>
+  <div id="splashLayer" aria-hidden="true"></div>
+
+  <nav class="glass-nav" role="navigation" aria-label="Main navigation">
+    <div class="brand">
+      <span class="brand-mark">🎨</span>
+      <span>Megha's Dreamscape</span>
+    </div>
+    <div class="nav-track" aria-hidden="true"><div class="nav-fill" id="navFill"></div></div>
+    <div class="nav-btns">
+      <button class="pill-btn" id="openMenuBtn" aria-label="Open menu" aria-expanded="false">Menu</button>
+    </div>
+  </nav>
+
+  <div class="menu-shade" id="menuShade" hidden aria-hidden="true"></div>
+  <aside class="side-menu" id="sideMenu" hidden aria-label="Navigation menu">
+    <div class="menu-top">
+      <div>
+        <span class="kicker">Navigation</span>
+        <h3>Explore</h3>
+      </div>
+      <button class="close-x" id="closeMenuBtn" aria-label="Close menu">✕</button>
+    </div>
+    <nav class="menu-links" id="menuLinks"></nav>
+  </aside>
+
+  <main>
+    <section class="sec hero" id="hero" data-title="Welcome">
+      <div class="hero-bg">
+        <div class="float-paper" style="--i:0"><svg viewBox="0 0 120 160" class="paper-svg"><rect width="120" height="160" rx="4" fill="currentColor"/><path d="M20 40h80M20 70h60M20 100h70M20 130h50" stroke="rgba(0,0,0,0.1)" stroke-width="1.5"/></svg></div>
+        <div class="float-paper" style="--i:1"><svg viewBox="0 0 120 160" class="paper-svg"><rect width="120" height="160" rx="4" fill="currentColor"/><path d="M20 40h80M20 70h60M20 100h70M20 130h50" stroke="rgba(0,0,0,0.1)" stroke-width="1.5"/></svg></div>
+        <div class="float-paper" style="--i:2"><svg viewBox="0 0 120 160" class="paper-svg"><rect width="120" height="160" rx="4" fill="currentColor"/><path d="M20 40h80M20 70h60M20 100h70M20 130h50" stroke="rgba(0,0,0,0.1)" stroke-width="1.5"/></svg></div>
+      </div>
+      <div class="container hero-layout">
+        <div class="hero-content reveal">
+          <span class="kicker" style="color: var(--accent-3)">New Year 2027</span>
+          <h1 class="hero-title">A Watercolor Year for <span class="handwritten">Megha</span> 🎨</h1>
+          <p class="hero-lead">Soft edges. Happy accidents. Colors that bleed into each other like perfect memories. This year, paint outside the lines.</p>
+          <div class="cta-row">
+            <button class="btn-main" id="splashBtn">🎨 Make a Splash</button>
+            <button class="btn-glass" id="mixBtn">🌈 Mix Colors</button>
+          </div>
+          <div class="hero-chips">
+            <span>🎨 Watercolor Dreams</span>
+            <span>✨ Happy Accidents</span>
+            <span>🌊 Soft Edges</span>
+            <span>💫 Your Palette</span>
+          </div>
+        </div>
+        <div class="hero-palette reveal">
+          <div class="palette-card">
+            <div class="palette-swatch" id="mainSwatch" style="--c: var(--accent-1)" aria-label="Primary color"></div>
+            <div class="palette-swatch" id="swatch2" style="--c: var(--accent-2)" aria-label="Secondary color"></div>
+            <div class="palette-swatch" id="swatch3" style="--c: var(--accent-3)" aria-label="Accent color"></div>
+            <div class="palette-swatch" id="swatch4" style="--c: var(--accent-4)" aria-label="Warm color"></div>
+            <div class="palette-swatch" id="swatch5" style="--c: var(--accent-5)" aria-label="Cool color"></div>
+            <p class="palette-label">Your 2027 Palette — tap to paint</p>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-hint reveal" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+        <span>Scroll to explore</span>
+      </div>
+    </section>
+
+    <section class="sec sec-alt" id="wish" data-title="Paint a Wish">
+      <div class="container narrow">
+        <header class="sec-head">
+          <span class="sec-pill">🎨 Paint Your Wish</span>
+          <h2>What color is your 2027?</h2>
+          <p>Type a wish, pick a hue, watch it bloom on the canvas.</p>
+        </header>
+        <form class="wish-form" id="wishForm">
+          <div class="form-row">
+            <textarea id="wishInput" placeholder="I wish for..." aria-label="Your wish for 2027" required></textarea>
+          </div>
+          <div class="color-picker" role="radiogroup" aria-label="Choose wish color">
+            <label class="color-option"><input type="radio" name="wishColor" value="#F7C6C7" checked><span class="dot" style="background:#F7C6C7"></span><span>Blush</span></label>
+            <label class="color-option"><input type="radio" name="wishColor" value="#A8D5E2"><span class="dot" style="background:#A8D5E2"></span><span>Sky</span></label>
+            <label class="color-option"><input type="radio" name="wishColor" value="#C5E1A5"><span class="dot" style="background:#C5E1A5"></span><span>Mint</span></label>
+            <label class="color-option"><input type="radio" name="wishColor" value="#FFE082"><span class="dot" style="background:#FFE082"></span><span>Sunshine</span></label>
+            <label class="color-option"><input type="radio" name="wishColor" value="#E1BEE7"><span class="dot" style="background:#E1BEE7"></span><span>Lavender</span></label>
+            <label class="color-option"><input type="radio" name="wishColor" value="#FFCCBC"><span class="dot" style="background:#FFCCBC"></span><span>Peach</span></label>
+          </div>
+          <button type="submit" class="btn-main">🌊 Release into Water</button>
+        </form>
+        <div class="wish-pond" id="wishPond" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="memories" data-title="Memory Polaroids">
+      <div class="container">
+        <header class="sec-head">
+          <span class="sec-pill">📸 Memory Polaroids</span>
+          <h2>Moments that developed beautifully</h2>
+          <p>Click to flip. Some memories are better in color.</p>
+        </header>
+        <div class="polaroid-grid" id="polaroidGrid"></div>
+        <div class="center" style="margin-top:2rem;">
+          <button class="btn-outline" id="addPolaroidBtn">+ Add a Memory</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-alt" id="mixer" data-title="Color Mixer">
+      <div class="container narrow">
+        <header class="sec-head">
+          <span class="sec-pill">🌈 Color Mixer</span>
+          <h2>Mix your mood</h2>
+          <p>Drag the drops. Discover new shades. There are no wrong combinations.</p>
+        </header>
+        <div class="mixer-area">
+          <div class="mixer-tubes" id="mixerTubes">
+            <div class="tube" data-color="#F7C6C7" data-name="Blush"><div class="liquid" style="--fill:100%;--c:#F7C6C7"></div><span>Blush</span></div>
+            <div class="tube" data-color="#A8D5E2" data-name="Sky"><div class="liquid" style="--fill:100%;--c:#A8D5E2"></div><span>Sky</span></div>
+            <div class="tube" data-color="#C5E1A5" data-name="Mint"><div class="liquid" style="--fill:100%;--c:#C5E1A5"></div><span>Mint</span></div>
+            <div class="tube" data-color="#FFE082" data-name="Sunshine"><div class="liquid" style="--fill:100%;--c:#FFE082"></div><span>Sunshine</span></div>
+          </div>
+          <div class="mixer-result" id="mixerResult">
+            <div class="result-swatch" id="resultSwatch"></div>
+            <p class="result-name" id="resultName">Mix two colors →</p>
+            <p class="result-hex" id="resultHex"></p>
+            <button class="btn-glass btn-sm" id="saveMixBtn" hidden>Save this shade</button>
+          </div>
+        </div>
+        <div class="saved-mixes" id="savedMixes"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="letters" data-title="Sealed Notes">
+      <div class="container narrow">
+        <header class="sec-head">
+          <span class="sec-pill">✉️ Sealed Notes</span>
+          <h2>Letters to your future self</h2>
+          <p>Write now. Open later. The paper remembers what the heart forgets.</p>
+        </header>
+        <div class="envelope-row" id="envelopeRow">
+          <article class="envelope" data-key="january">
+            <div class="envelope-front">
+              <span class="envelope-seal">🫧</span>
+              <strong>January</strong>
+              <small>Open Jan 1st</small>
+            </div>
+            <div class="envelope-back">
+              <p id="noteJan"></p>
+              <button class="btn-sm btn-outline" data-target="january">Write / Rewrite</button>
+            </div>
+          </article>
+          <article class="envelope" data-key="march">
+            <div class="envelope-front">
+              <span class="envelope-seal">🌱</span>
+              <strong>March</strong>
+              <small>Open Mar 1st</small>
+            </div>
+            <div class="envelope-back">
+              <p id="noteMar"></p>
+              <button class="btn-sm btn-outline" data-target="march">Write / Rewrite</button>
+            </div>
+          </article>
+          <article class="envelope" data-key="june">
+            <div class="envelope-front">
+              <span class="envelope-seal">☀️</span>
+              <strong>June</strong>
+              <small>Open Jun 1st</small>
+            </div>
+            <div class="envelope-back">
+              <p id="noteJun"></p>
+              <button class="btn-sm btn-outline" data-target="june">Write / Rewrite</button>
+            </div>
+          </article>
+          <article class="envelope" data-key="september">
+            <div class="envelope-front">
+              <span class="envelope-seal">🍂</span>
+              <strong>September</strong>
+              <small>Open Sep 1st</small>
+            </div>
+            <div class="envelope-back">
+              <p id="noteSep"></p>
+              <button class="btn-sm btn-outline" data-target="september">Write / Rewrite</button>
+            </div>
+          </article>
+          <article class="envelope" data-key="december">
+            <div class="envelope-front">
+              <span class="envelope-seal">✨</span>
+              <strong>December</strong>
+              <small>Open Dec 31st</small>
+            </div>
+            <div class="envelope-back">
+              <p id="noteDec"></p>
+              <button class="btn-sm btn-outline" data-target="december">Write / Rewrite</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-alt" id="doodle" data-title="Doodle Garden">
+      <div class="container">
+        <header class="sec-head">
+          <span class="sec-pill">✏️ Doodle Garden</span>
+          <h2>Plant a doodle, watch it grow</h2>
+          <p>Click anywhere to plant. Each click = a new bloom. No artistic skills required.</p>
+        </header>
+        <canvas id="doodleCanvas" class="doodle-canvas"></canvas>
+        <div class="doodle-controls">
+          <button class="btn-glass btn-sm" id="clearDoodle">Clear Garden</button>
+          <span class="doodle-count">Blooms: <span id="bloomCount">0</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="playlist" data-title="Mood Playlist">
+      <div class="container narrow">
+        <header class="sec-head">
+          <span class="sec-pill">🎵 Mood Playlist</span>
+          <h2>Songs that feel like watercolor</h2>
+          <p>Click a track. Let the colors dance.</p>
+        </header>
+        <div class="track-list" id="trackList"></div>
+      </div>
+    </section>
+
+    <section class="sec sec-alt finale" id="finale" data-title="Finale">
+      <div class="container narrow">
+        <div class="finale-content reveal">
+          <h2 class="finale-title">Happy New Year, <span class="handwritten">Megha</span> 🎨</h2>
+          <p class="finale-copy">May 2027 be a masterpiece of happy accidents, soft edges, and colors that surprise you. Paint boldly. Bleed beautifully. Dry brilliantly.</p>
+          <div class="finale-palette">
+            <div class="finale-swatch" style="background:var(--accent-1)"></div>
+            <div class="finale-swatch" style="background:var(--accent-2)"></div>
+            <div class="finale-swatch" style="background:var(--accent-3)"></div>
+            <div class="finale-swatch" style="background:var(--accent-4)"></div>
+            <div class="finale-swatch" style="background:var(--accent-5)"></div>
+          </div>
+          <p class="foot-mark">Made with watercolors & code · 2027</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p>🎨 Megha's Watercolor Dreamscape · New Year 2027</p>
+  </footer>
+
+  <div class="modal-bg" id="modalBg" hidden aria-modal="true" role="dialog">
+    <div class="modal-box">
+      <button class="modal-x close-x" id="modalX" aria-label="Close">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
