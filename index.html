@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy New Year 2027, Megha ✧</title>
-  <meta name="description" content="A dreamy pink celestial New Year 2027 keepsake crafted for Megha — complete with floating sparkles, cherry blossom showers, wish balloons, and heartfelt notes." />
+  <meta name="description" content="A dreamy pink celestial New Year 2027 keepsake crafted for Megha — complete with floating sparkles, cherry blossom showers, and heartfelt notes." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -15,7 +15,6 @@
   <!-- Ambient Sparkle Field & Shooting Stars Canvas -->
   <canvas id="skyCanvas" aria-hidden="true"></canvas>
   <div id="petalLayer" aria-hidden="true"></div>
-  <div id="balloonSkyLayer" aria-hidden="true"></div>
 
   <!-- ================================================================
        PINK CELESTIAL GRAND ENTRY
@@ -46,7 +45,7 @@
         <span>Ignite 2027</span>
         <span aria-hidden="true">✧</span>
       </button>
-      <span class="entry-sub mono">TAP TO LAUNCH SPARKLES &amp; WISH BALLOONS</span>
+      <span class="entry-sub mono">TAP TO LAUNCH SPARKLES &amp; BLOSSOMS</span>
     </div>
   </div>
 
@@ -144,30 +143,7 @@
     </section>
 
     <!-- ================================================================
-         02. MIDNIGHT COUNTDOWN
-    ================================================================= -->
-    <section id="countdown" class="sec sec-alt sec-track" data-title="Countdown">
-      <div class="container narrow center reveal">
-        <span class="sec-pill mono">THE MIDNIGHT SKY</span>
-        <h2 id="cdTitle">Counting Down to <span class="serif-it grad-text">2027</span></h2>
-        <p id="cdSub" class="muted">Every tick brings us closer to fresh chapters, late-night laughs, and brighter skies.</p>
-
-        <div class="cd-row">
-          <div class="cd-box"><span class="cd-num mono" id="dVal">00</span><span class="cd-lbl mono">DAYS</span></div>
-          <div class="cd-box"><span class="cd-num mono" id="hVal">00</span><span class="cd-lbl mono">HOURS</span></div>
-          <div class="cd-box"><span class="cd-num mono" id="mVal">00</span><span class="cd-lbl mono">MINUTES</span></div>
-          <div class="cd-box"><span class="cd-num mono" id="sVal">00</span><span class="cd-lbl mono">SECONDS</span></div>
-        </div>
-
-        <div class="center-actions">
-          <button class="btn-main" id="cdSparkleBtn">✨ Launch Sparkles</button>
-          <button class="btn-glass" id="cdBalloonBtn">🎈 Release a Balloon</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         03. FRESH PERSONAL MESSAGE FOR MEGHA
+         02. FRESH PERSONAL MESSAGE FOR MEGHA
     ================================================================= -->
     <section id="message" class="sec sec-track" data-title="Your Message">
       <div class="container narrow reveal">
@@ -342,24 +318,7 @@
     </section>
 
     <!-- ================================================================
-         11. REDEEMABLE COUPONS (WITH BUILT-IN UNDO / RESET!)
-    ================================================================= -->
-    <section id="coupons" class="sec sec-track" data-title="2027 Coupons">
-      <div class="container reveal">
-        <div class="sec-head center">
-          <span class="sec-pill mono">PERKS</span>
-          <h2>Kindness &amp; Chaos <span class="serif-it grad-text">Coupons</span></h2>
-          <p class="muted">Redeem anytime in 2027 — accidentally tapped one? Just hit Undo or Reset!</p>
-        </div>
-        <div class="c-grid" id="cGrid"></div>
-        <div class="center-actions" style="margin-top:1.4rem;">
-          <button class="link-quiet mono" id="resetAllCoupons">Reset all coupons</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         12. MINI SPARKLE QUIZ
+         11. MINI SPARKLE QUIZ
     ================================================================= -->
     <section id="quiz" class="sec sec-alt sec-track" data-title="Quick Quiz">
       <div class="container narrow reveal">
@@ -433,25 +392,7 @@
     </section>
 
     <!-- ================================================================
-         16. SPARKLE NOTES WALL
-    ================================================================= -->
-    <section id="wall" class="sec sec-alt sec-track" data-title="Notes Wall">
-      <div class="container reveal">
-        <div class="sec-head center">
-          <span class="sec-pill mono">GUESTBOOK</span>
-          <h2>Sparkle <span class="serif-it grad-text">Notes Wall</span></h2>
-          <p class="muted">Pin your own thoughts, goals, or replies onto the midnight board!</p>
-        </div>
-        <div class="wall-grid" id="wallGrid"></div>
-        <form id="wallForm" class="wall-form">
-          <input type="text" id="wallInput" maxlength="110" placeholder="Leave a sparkle note, Megha..." />
-          <button type="submit" class="btn-main">✦ Pin Note</button>
-        </form>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         17. CLOSING TOAST
+         16. CLOSING TOAST
     ================================================================= -->
     <footer id="finale" class="finale sec-track" data-title="Finale">
       <div class="container narrow center reveal">

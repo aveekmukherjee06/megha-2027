@@ -1,6 +1,6 @@
 /* =====================================================================
    MEGHA · NEW YEAR 2027 — CELESTIAL INTERACTIVE ENGINE
-   Starfield · Sparkle Bursts · Wish Balloons · Cherry Blossom Shower
+   Starfield · Sparkle Bursts · Cherry Blossom Shower
 ===================================================================== */
 
 (() => {
@@ -97,7 +97,7 @@
   renderSky();
 
   // ===================================================================
-  // CHERRY BLOSSOM SHOWER & SKY BALLOONS
+  // CHERRY BLOSSOM SHOWER
   // ===================================================================
   const blossomSvg = () => `
     <svg viewBox="0 0 60 60" width="100%" height="100%">
@@ -129,20 +129,6 @@
     }
   }
 
-  function releaseVisualBalloons(n = 3) {
-    const layer = $('#balloonSkyLayer');
-    for (let i = 0; i < n; i++) {
-      setTimeout(() => {
-        const l = document.createElement('div');
-        l.className = 'sky-balloon';
-        l.style.left = `${14 + Math.random() * 72}vw`;
-        l.style.setProperty('--drift', `${(Math.random() > 0.5 ? 1 : -1) * (20 + Math.random() * 60)}px`);
-        layer.appendChild(l);
-        setTimeout(() => l.remove(), 6800);
-      }, i * 260);
-    }
-  }
-
   // Grand Entry Controls
   const entry = $('#celestialEntry');
   $('#enterBtn')?.addEventListener('click', () => {
@@ -151,7 +137,6 @@
     setTimeout(() => {
       triggerStarbursts(5);
       blossomShower(46);
-      releaseVisualBalloons(4);
       toast('Happy New Year 2027, Megha! 🌸✨');
     }, 300);
   });
@@ -168,9 +153,7 @@
   $('#finaleBlossomBtn')?.addEventListener('click', () => { blossomShower(52); toast('Wishing you soft skies all 2027! 🌸'); });
   $('#navSparkleBtn')?.addEventListener('click', () => triggerStarbursts(3));
   $('#heroSparkleBtn')?.addEventListener('click', () => { triggerStarbursts(5); toast('Sparkle burst lit up for 2027! ✨'); });
-  $('#cdSparkleBtn')?.addEventListener('click', () => triggerStarbursts(6));
-  $('#cdBalloonBtn')?.addEventListener('click', () => { releaseVisualBalloons(4); toast('Wish balloons floating into 2027! 🎈'); });
-  $('#finaleBurstBtn')?.addEventListener('click', () => { triggerStarbursts(7); releaseVisualBalloons(4); blossomShower(35); toast('Cheers to Megha & 2027! 🥂'); });
+  $('#finaleBurstBtn')?.addEventListener('click', () => { triggerStarbursts(7); blossomShower(35); toast('Cheers to Megha & 2027! 🥂'); });
 
   // ===================================================================
   // MENU & PROGRESS
@@ -203,23 +186,6 @@
   }), { threshold: 0.22 });
   secs.forEach((s) => trkObs.observe(s));
 
-  // Countdown
-  const target = new Date('2027-01-01T00:00:00+05:30').getTime();
-  function tick() {
-    let diff = target - Date.now();
-    if (diff <= 0) {
-      $('#cdTitle').innerHTML = `Welcome to <span class="serif-it grad-text">2027</span>, Megha! ✧`;
-      $('#cdSub').textContent = 'Time glowing inside the brand new year:';
-      diff = Math.abs(diff);
-    }
-    $('#dVal').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
-    $('#hVal').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
-    $('#mVal').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-    $('#sVal').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-  }
-  tick();
-  setInterval(tick, 1000);
-
   // Message controls
   const letter = $('#glassLetter');
   $('#foldNoteBtn')?.addEventListener('click', () => letter.classList.toggle('folded'));
@@ -229,35 +195,6 @@
     e.currentTarget.classList.toggle('active', on);
   });
   $('#sealOrbBtn')?.addEventListener('click', (e) => { e.stopPropagation(); blossomShower(24); toast('Sealed under the stars for Megha! 🌸'); });
-
-  // Wish Balloon Archive
-  let balloons = store.get('megha_balloons_2027', [
-    'Peaceful mornings, big milestones & easy happiness for Megha 🌸',
-    'Unforgettable laughs & zero stress all through 2027 ✧'
-  ]);
-  function renderBalloons() {
-    const wrap = $('#balloonArchive');
-    wrap.innerHTML = '';
-    balloons.slice().reverse().forEach((w) => {
-      const div = document.createElement('div');
-      div.className = 'l-item';
-      div.textContent = `🎈 ${w}`;
-      wrap.appendChild(div);
-    });
-  }
-  renderBalloons();
-  $('#balloonForm')?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const inp = $('#balloonInput');
-    const v = inp.value.trim();
-    if (!v) return;
-    balloons.push(v);
-    store.set('megha_balloons_2027', balloons);
-    inp.value = '';
-    renderBalloons();
-    releaseVisualBalloons(2);
-    toast('Balloon released into the midnight sky! 🎈');
-  });
 
   // Moodboard
   const moods = ['Soft Mornings ☕', 'Midnight Drives 🌙', 'Big Career Wins 🚀', 'Loud Laughs 😂', 'Zero Drama 🕊️', 'Main Character Glow ✨', 'Comfort Food 🍜', 'Spontaneous Trips 🗺️', 'Good Music Only 🎧', 'Inner Peace 🌸'];
@@ -376,42 +313,12 @@
   renderBucket();
   $('#resetBucket')?.addEventListener('click', () => { bState = []; store.set('megha_bucket_2027', bState); renderBucket(); toast('Checklist reset!'); });
 
-  // Coupons (with Undo + Reset built in!)
-  const couponData = [
-    { id: 'm1', code: 'PASS 01', t: 'Emergency Rant Pass', d: 'Full listening ear, zero interruptions, maximum validation.' },
-    { id: 'm2', code: 'PASS 02', t: 'Free Coffee / Dessert', d: 'Cash in anytime your sweet tooth or mood asks for it.' },
-    { id: 'm3', code: 'PASS 03', t: 'Instant Hype Speech', d: 'Guaranteed pep talk before any exam, interview, or big day.' },
-    { id: 'm4', code: 'PASS 04', t: 'Peace Treaty Card', d: 'If I ever annoy you, instant sincere apology + truce.' },
-    { id: 'm5', code: 'PASS 05', t: 'Auto-Win Debate', d: 'You win the argument immediately. No court appeal.' },
-    { id: 'm6', code: 'PASS 06', t: '2027 Cheerleader', d: 'Standing support through every high, low, and plot twist.' }
-  ];
-  let claimed = store.get('megha_coupons_2027', []);
-  function renderCoupons() {
-    const g = $('#cGrid');
-    g.innerHTML = '';
-    couponData.forEach((c) => {
-      const done = claimed.includes(c.id);
-      const card = document.createElement('div');
-      card.className = `c-card ${done ? 'claimed' : ''}`;
-      card.innerHTML = `${done ? '<span class="c-stamp">CLAIMED ✓</span>' : ''}<div><span class="mono kicker">${c.code}</span><h3>${c.t}</h3><p>${c.d}</p></div><button class="btn-${done ? 'glass' : 'main'} btn-sm">${done ? '↺ Make Available Again' : 'Claim Coupon'}</button>`;
-      card.querySelector('button').addEventListener('click', () => {
-        if (done) { claimed = claimed.filter((x) => x !== c.id); toast(`"${c.t}" is available again!`); }
-        else { claimed.push(c.id); blossomShower(16); toast(`"${c.t}" claimed! Screenshot for proof ✧`); }
-        store.set('megha_coupons_2027', claimed);
-        renderCoupons();
-      });
-      g.appendChild(card);
-    });
-  }
-  renderCoupons();
-  $('#resetAllCoupons')?.addEventListener('click', () => { claimed = []; store.set('megha_coupons_2027', claimed); renderCoupons(); toast('All coupons reset!'); });
-
-  // Quiz
+  // Quiz - Updated questions (removed balloon/coupon references)
   const qList = [
     { q: 'What energy is Megha bringing into 2027?', o: ['Boring background vibes', 'Main character glow + realness', 'Half asleep', 'No comment'], a: 1, f: 'Unstoppable glow, zero doubt!' },
-    { q: 'What happens when a Wish Balloon is released here?', o: ['Nothing', 'It floats up into the midnight stars', 'It sinks', 'Error 404'], a: 1, f: 'Straight to the stars with your 2027 wish 🎈' },
+    { q: 'What happens when you tap the Crystal Ball?', o: ['Nothing', 'You get a hype prophecy ✨', 'It breaks', 'Error 404'], a: 1, f: 'Daily dose of sparkle delivered!' },
     { q: 'What is the official rule for Megha\'s 2027 wins?', o: ['Stay quiet about them', 'Celebrate loud and proud', 'Forget them', 'Wait till 2028'], a: 1, f: 'Every tiny AND huge win gets applauded!' },
-    { q: 'What if a coupon gets accidentally tapped?', o: ['Gone forever', 'Hit Undo / Make Available Again', 'Pay a fine', 'Cry'], a: 1, f: 'Always reversible, zero stress!' },
+    { q: 'What does the Scratch Card reveal?', o: ['A coupon code', 'A hidden 2027 wish 🌸', 'A phone number', 'Nothing'], a: 1, f: 'Scratch to find your secret blessing!' },
     { q: 'What is the promise for all of 2027?', o: ['Good luck figuring it out', 'Always cheering & in your corner', 'Only on Mondays', 'Maybe'], a: 1, f: '100% locked in 🌸' }
   ];
   let qi = 0, qs = 0;
@@ -533,36 +440,4 @@
     }, 180);
   });
 
-  // Notes Wall
-  const initWall = [
-    { t: 'New year, softer peace & zero bad energy 🌸', m: 'STAR #01' },
-    { t: 'Certified funniest cutie of 2026 & 2027', m: 'STAR #02' },
-    { t: 'Sky full of green lights ahead for you, Megha ✧', m: 'STAR #03' },
-    { t: 'Leave your own note below whenever you want!', m: 'STAR #04' }
-  ];
-  let wall = store.get('megha_wall_2027', initWall);
-  function renderWall() {
-    const g = $('#wallGrid');
-    g.innerHTML = '';
-    wall.forEach((n) => {
-      const d = document.createElement('div');
-      d.className = 'wall-card';
-      const p = document.createElement('p'); p.textContent = n.t;
-      const sp = document.createElement('span'); sp.textContent = n.m;
-      d.append(p, sp);
-      g.appendChild(d);
-    });
-  }
-  renderWall();
-  $('#wallForm')?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const inp = $('#wallInput');
-    const v = inp.value.trim();
-    if (!v) return;
-    wall.push({ t: v, m: `PINNED BY MEGHA · #0${wall.length + 1}` });
-    store.set('megha_wall_2027', wall);
-    inp.value = '';
-    renderWall();
-    toast('Pinned to the sparkle wall! ✧');
-  });
 })();
